@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Zadanie 6: TechSerwis Przemysłowy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div id="logo">TechSerwis Przemysłowy</div>
+    <nav>
+      <!-- KROK 1: Zbuduj poziomy pasek nawigacyjny z 4 pozycjami -->
+       <ul>
+        <li><a href="index.html">Strona Główna</a></li>
+        <li><a href="index.html" class="aktywny">Harmonogram Przeglądów</a></li>
+        <li><a href="index.html">Cennik Badań</a></li>
+        <li><a href="index.html">Kontakt Techniczny</a></li>
+       </ul>
+    </nav>
+  </header>
+  <main>
+    <h2>Harmonogram Okresowych Przeglądów Technicznych</h2>
+    <table id="tabela-danych">
+      <!-- KROK 2: Utwórz kompletną tabelę z 3 urządzeniami przemysłowymi z instrukcji -->
+      <thead>
+        <tr>
+          <td colspan="6">Harmonogram Okresowych Przeglądów Technicznych - Maszyny Przemysłowe</td>
+        </tr>
+        <tr>
+          <td>Kod Maszyny</td>
+          <td>Typ Urządzenia</td>
+          <td>Ostatni Przeglądów</td>
+          <td>Następny Termin</td>
+          <td>Koszt Serwisu</td>
+          <td>Decyzja</td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CNC-01</td>
+          <td>Frezarka Numeryczna</td>
+          <td>2025-11-10</td>
+          <td>2026-05-10</td>
+          <td class="kwota">1 850.00 PLN</td>
+          <td>Dopuszczona</td>
+        </tr>
+        <tr>
+          <td>HYD-04</td>
+          <td>Prasa Hydrauliczna</td>
+          <td>2025-12-01</td>
+          <td>2026-06-01</td>
+          <td class="kwota">2 400.00 PLN</td>
+          <td>Wymaga Wymiany Oleju</td>
+        </tr>
+        <tr>
+          <td>LAS-02</td>
+          <td>Wycinarka Laserowa</td>
+          <td>2026-01-15</td>
+          <td>2026-07-15</td>
+          <td class="kwota">3 100.00 PLN</td>
+          <td>Dopuszczona</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
