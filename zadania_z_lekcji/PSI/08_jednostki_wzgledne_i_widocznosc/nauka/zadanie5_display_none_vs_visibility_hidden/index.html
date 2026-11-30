@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Zadanie 5: display: none vs visibility: hidden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="kontener">
+    <h1>Laboratorium kontroli widoczności w CSS</h1>
+    <p class="notatka">Porównanie wpływu ukrywania elementów na geometrię i przepływ dokumentu.</p>
+
+    <!-- KROK 1: Panel 1 z komunikatem #alert1 i przyciskiem #btnToggleVisibility -->
+    <section class="panel-porownawczy">
+      <h2>1. Rezerwacja przestrzeni (visibility: hidden)</h2>
+      <div id="alert1" class="alert-rezerwacja">
+        <p>OSTRZEŻENIE SYSTEMOWE: Przekroczono dopuszczalny czas jazdy tachografu dla pojazdu #104.</p>
+      </div>
+      <button id="btnToggleVisibility" class="btn-przepnij" type="button">Przełącz: visibility</button>
+    </section>
+
+    <!-- KROK 2: Panel 2 z komunikatem #alert2 i przyciskiem #btnToggleDisplay -->
+    <section class="panel-porownawczy">
+      <h2>2. Całkowite wycięcie z układu (display: none)</h2>
+      <div id="alert2" class="alert-zwiniecie">
+        <p>POWIADOMIENIE LOGISTYCZNE: Wpłynęło nowe zlecenie załadunku dla kierowcy #208.</p>
+      </div>
+      <button id="btnToggleDisplay" class="btn-przepnij" type="button">Przełącz: display</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

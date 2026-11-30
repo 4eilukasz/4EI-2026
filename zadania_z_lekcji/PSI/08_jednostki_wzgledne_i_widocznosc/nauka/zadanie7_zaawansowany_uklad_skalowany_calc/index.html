@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Zadanie 7: Zaawansowany pulpit analityczny floty</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="kontener-pulpitu">
+    <!-- KROK 1: Pasek nagłówkowy i narzędziowy -->
+    <header class="naglowek-pulpitu">
+      <h1>Dyspozytornia Centralna - Pulpit Zarządzania Naczepami</h1>
+      <p>Filtry statusu floty · Raport dobowy tachografów · Zgłoszenia serwisowe</p>
+    </header>
+
+    <!-- KROK 2: Wiersz analityczny (3 kafelki z miernikami i alertami) -->
+    <section class="wiersz-analityczny">
+      <article class="kafelek-analityczny">
+        <h2>Jednostki w trasie: 48</h2>
+        <p>Pojazd KR-88102 — Kontrola temperatury naczepy chłodniczej OK (+3.4°C)</p>
+        <div class="kontener-miernika">
+          <div class="slupek-poziomu wariant-zielony"></div>
+        </div>
+        <div class="ostrzezenie-awaria brak-bledu">Brak krytycznych błędów telemetrii</div>
+      </article>
+
+      <article class="kafelek-analityczny">
+        <h2>Jednostki na bazie: 12</h2>
+        <p>Pojazd GD-3391A — Wjazd do terminalu promowego w Świnoujściu</p>
+        <div class="kontener-miernika">
+          <div class="slupek-poziomu wariant-pomaranczowy"></div>
+        </div>
+        <div class="ostrzezenie-awaria brak-bledu">Oczekiwanie na odprawę portową</div>
+      </article>
+
+      <article class="kafelek-analityczny">
+        <h2>Serwis planowy: 4</h2>
+        <p>Pojazd WZ-5509C — Wymiana opony na trasie A2 — status: ukończono</p>
+        <div class="kontener-miernika">
+          <div class="slupek-poziomu wariant-niebieski"></div>
+        </div>
+        <div class="ostrzezenie-awaria">Wymagana kontrola ciśnienia po trasie</div>
+      </article>
+    </section>
+
+    <!-- KROK 3: Główny kontener podzielony funkcją calc(): lewa kolumna zdarzeń oraz prawy panel boczny 340px -->
+    <div class="wiersz-glowny">
+      <main class="kolumna-zdarzen">
+        <h2>Dziennik zdarzeń floty</h2>
+        <p>Pojazd KR-88102 — Kontrola temperatury naczepy chłodniczej OK (+3.4°C)</p>
+        <p>Pojazd GD-3391A — Wjazd do terminalu promowego w Świnoujściu</p>
+        <p>Pojazd WZ-5509C — Wymiana opony na trasie A2 — status: ukończono</p>
+      </main>
+
+      <aside class="panel-boczny-flota">
+        <h2>Statystyki i alerty</h2>
+        <p>Jednostki w trasie: 48</p>
+        <p>Jednostki na bazie: 12</p>
+        <p>Serwis planowy: 4</p>
+      </aside>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

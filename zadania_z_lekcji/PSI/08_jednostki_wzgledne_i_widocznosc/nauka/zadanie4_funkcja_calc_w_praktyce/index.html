@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Zadanie 4: Funkcja calc() w praktyce</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="kontener-glowny">
+    <!-- KROK 1: Nagłówek widoku -->
+    <header class="naglowek-widoku">
+      <h1>Kalkulacja Kosztów Frachtu Międzynarodowego</h1>
+      <p>System rozliczeń spedycyjnych i kalkulacji stawek transportowych</p>
+    </header>
+
+    <!-- KROK 2: Wiersz roboczy z dwiema kolumnami -->
+    <div class="wiersz-roboczy">
+      
+      <!-- Stały panel boczny (260px + 20px marginesu = 280px) -->
+      <aside class="panel-boczny">
+        <h2>Podsumowanie Opłat</h2>
+        <ul class="lista-filtrow">
+          <li>Myto i opłaty drogowe: <strong>420.00 EUR</strong></li>
+          <li>Paliwo szacunkowe: <strong>680.00 EUR</strong></li>
+          <li>Razem netto: <strong>1 100.00 EUR</strong></li>
+        </ul>
+      </aside>
+
+      <!-- Elastyczny obszar roboczy: calc(100% - 280px) -->
+      <main class="obszar-glowny">
+        <h2>Dyspozycja Trasy i Ładunku</h2>
+        <p>Szczegółowa specyfikacja zlecenia transportowego:</p>
+
+        <!-- Siatka dwóch równych kart: calc((100% - 1rem) / 2) -->
+        <div class="wiersz-podwojny">
+          <div class="karta-polowkowa">
+            <h3>Trasa i Pojazd</h3>
+            <p>Trasa: Warszawa - Rotterdam (1 240 km)</p>
+            <p>Pojazd: Scania R500 V8 Highline (Euro 6)</p>
+          </div>
+          <div class="karta-polowkowa">
+            <h3>Specyfikacja Ładunku</h3>
+            <p>Ładunek: 24 palety euro</p>
+            <p>Masa całkowita: 18.4 t</p>
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

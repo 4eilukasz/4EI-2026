@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Zadanie 7: Zaawansowany pulpit analityczny floty z funkcją calc()
+   Rozwiązanie
+   ========================================================================== */
+
+/* 1. Reset i model pudełkowy */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Baza dokumentu */
+body {
+  background-color: #0b1329;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.5;
+}
+
+/* 3. Kontener główny pulpitu */
+.kontener-pulpitu {
+  width: 92%;
+  max-width: 1120px;
+  margin: 2rem auto;
+}
+
+/* 4. Nagłówek pulpitu */
+.naglowek-pulpitu {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.naglowek-pulpitu h1 {
+  font-size: 1.75rem;
+  color: #38bdf8;
+  margin-bottom: 0.25rem;
+}
+
+.naglowek-pulpitu p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+/* 5. Wiersz analityczny - niwelacja białych znaków inline-block */
+.wiersz-analityczny {
+  font-size: 0;
+  margin-bottom: 1.5rem;
+}
+
+/* 6. Trzy kolumny oparte o calc() */
+.kafelek-analityczny {
+  display: inline-block;
+  width: calc((100% - 3rem) / 3);
+  margin-right: 1.5rem;
+  vertical-align: top;
+  font-size: 0.95rem;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.kafelek-analityczny:nth-child(3n) {
+  margin-right: 0;
+}
+
+.kafelek-analityczny h2 {
+  font-size: 1.1rem;
+  color: #f8fafc;
+  margin-bottom: 0.5rem;
+}
+
+.kafelek-analityczny p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* 7. Kontener miernika */
+.kontener-miernika {
+  background-color: #0f172a;
+  height: 20px;
+  border-radius: 10px;
+  padding: 2px;
+  border: 1px solid #334155;
+  margin-top: 1rem;
+}
+
+/* 8. Słupek poziomu z kalkulacją rezerwy */
+.slupek-poziomu {
+  height: 100%;
+  border-radius: 8px;
+}
+
+.wariant-zielony {
+  background-color: #10b981;
+  width: calc(100% - 2.5rem);
+}
+
+.wariant-pomaranczowy {
+  background-color: #f59e0b;
+  width: calc(100% - 1.2rem);
+}
+
+.wariant-niebieski {
+  background-color: #3b82f6;
+  width: calc(100% - 5rem);
+}
+
+/* 9. Wskaźnik ostrzeżenia awaryjnego */
+.ostrzezenie-awaria {
+  background-color: #ef4444;
+  color: #ffffff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}
+
+.brak-bledu {
+  visibility: hidden;
+  min-height: 28px;
+}
+
+/* 10. Sekcja główna z kolumną zdarzeń calc(100% - 360px) i panelem 340px */
+.wiersz-glowny {
+  font-size: 0;
+}
+
+.kolumna-zdarzen {
+  display: inline-block;
+  width: calc(100% - 360px);
+  margin-right: 20px;
+  vertical-align: top;
+  font-size: 0.95rem;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.kolumna-zdarzen h2,
+.panel-boczny-flota h2 {
+  font-size: 1.15rem;
+  color: #f8fafc;
+  margin-bottom: 0.75rem;
+}
+
+.kolumna-zdarzen p,
+.panel-boczny-flota p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.panel-boczny-flota {
+  display: inline-block;
+  width: 340px;
+  vertical-align: top;
+  font-size: 0.95rem;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
