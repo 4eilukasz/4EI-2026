@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Zadanie 8: Obramowania i cienie portalu IT-Partner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <!-- KROK 1: Umieść nagłówek #tytul-portalu i nawigację -->
+    <h1 id="tytul-portalu">Portal Usługowo-Techniczny IT-Partner</h1>
+    <h2>Autoryzowane wsparcie infrastruktury serwerowej i sieciowej</h2>
+    <nav>
+
+    </nav>
+  </header>
+
+  <main id="glowny-kontener">
+    <!-- KROK 2: Wstaw dwie karty .karta-uslugi z zaokrągleniami i cieniami -->
+    <!-- KROK 3: Wstaw formularz z #usluga, #btn-oblicz i #wynik.ukryty -->
+    <section class="karta-uslugi">
+      <h2>Audyt Bezpieczeństwa IT</h2>
+      <p>Testy penetracyjne, analiza podatności i raport zgodności z normami.</p>
+      <p>450 zł</p>
+    </section>
+    <section class="karta-uslugi">
+      <h2>Konfiguracja Chmury Hybrydowej</h2>
+      <p>Wdrożenie chmury prywatnej z replikacją i automatycznym backupem.</p>
+      <p>890 zł</p>
+    </section>
+    <section>
+      <form action="#usluga">
+        <select name="usluga" id="usluga">
+          <option value="450">450 zł</option>
+          <option value="890">890 zł</option>
+        </select>
+        <button type="submit" id="btn-oblicz">Oblicz</button>
+      </form>
+      <div id="wynik" class="ukryty"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Portal Usługowo-Techniczny IT-Partner &copy; 2026. Wszelkie prawa zastrzeżone.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
