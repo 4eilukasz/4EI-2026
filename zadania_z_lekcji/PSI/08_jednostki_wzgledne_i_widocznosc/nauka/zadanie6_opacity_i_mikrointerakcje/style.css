@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Zadanie 6: Przezroczystość opacity i mikrointerakcje
+   Rozwiązanie
+   ========================================================================== */
+
+/* 1. Reset i model pudełkowy */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Style bazowe strony */
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.5;
+}
+
+/* 3. Kontener główny */
+.kontener {
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding-inline: 1.5rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  color: #38bdf8;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin-bottom: 2rem;
+}
+
+/* 4. Wiersz z kartami */
+.wiersz-kart {
+  font-size: 0;
+  margin-top: 1.5rem;
+}
+
+/* 5. Interaktywna karta z domyślnym przygaszeniem */
+.karta-interaktywna {
+  display: inline-block;
+  width: calc((100% - 2rem) / 3);
+  vertical-align: top;
+  font-size: 0.95rem;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-right: 1rem;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.karta-interaktywna:last-child {
+  margin-right: 0;
+}
+
+/* 6. Stan najechania na kartę */
+.karta-interaktywna:hover {
+  opacity: 1;
+  border-color: #38bdf8;
+}
+
+.karta-interaktywna h2 {
+  font-size: 1.2rem;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+/* 7. Pasek stanu z przezroczystością tła (rgba) */
+.stan-zlecenia {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+/* 8. Ukryty przycisk z płynnym pojawianiem */
+.btn-szczegoly {
+  display: block;
+  text-align: center;
+  padding: 0.5rem;
+  background-color: #0284c7;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-top: 1rem;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.karta-interaktywna:hover .btn-szczegoly {
+  opacity: 1;
+}
