@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sprawdzian B - Zadanie 3</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // KROK 1: Definicja funkcji
+      function sprawdzCzujnik(temperatura){
+        let raport;
+        if(temperatura < 90){
+          raport = "Odczyt " + temperatura + ": System OK.<br>";
+        } else{
+          raport = "Odczyt " + temperatura + ": Ostrzeżenie: Przegrzanie!<br>";
+        }
+        return raport;
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Status Maszyny</h1>
+    <div id="status">
+      <script>
+        // KROK 2: Wywołania funkcji
+        document.write(sprawdzCzujnik(85));
+        document.write(sprawdzCzujnik(105));
+      </script>
+    </div>
+    <footer>
+      <!-- Imię, nazwisko, klasa -->
+      Łukasz 4EI
+    </footer>
+  </body>
+</html>
