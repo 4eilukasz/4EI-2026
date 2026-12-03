@@ -1,0 +1,21 @@
+body {
+  background-color: #fce4ec; /* Jasny róż */
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+.piggy-bank {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  border: 3px solid #f8bbd0;
+  max-width: 400px;
+  margin: 0 auto;
+}
+h1 {
+  color: #d81b60;
+  text-align: center;
+}
+#wynik {
+  color: #d81b60;
+  text-decoration: underline;
+}
