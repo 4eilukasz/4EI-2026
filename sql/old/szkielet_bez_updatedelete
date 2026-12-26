@@ -1,0 +1,140 @@
+create table countries (
+    country_ID int auto_increment unique PRIMARY KEY,
+    country_Name varchar(100) unique not null,
+    country_Flag_Path varchar(255)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table brands (
+    brandID int auto_increment unique PRIMARY KEY,
+    brandName varchar(45) unique not null, -- blokuje przed wpisaniem tej samej marki 2 razy
+    countryID int,
+    FOREIGN KEY (countryID) references countries(countryID)
+    on delete set null on update cascade
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- ALTER DATABASE cozaszrot CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+
+create table models (
+    modelID int auto_increment unique PRIMARY KEY,
+    modelName varchar(45) not null,
+    brandID int not null,
+    FOREIGN KEY (brandID) references brands(brandID)
+    on delete set null on update cascade,
+    unique (modelName, brandID) -- blokuje przed wpisaniem tego samego modelu do tej samej marki
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;                                  -- przy wyrzuceniu bledu z duplikatem mozna uzyc try ... catch (kod bledu 1062)
+
+create table generations (
+    generationID int auto_increment unique PRIMARY KEY,
+    generationName varchar(45) not null,
+    modelID int not null,
+    FOREIGN KEY (modelID) references models(modelID)
+    on delete set null on update cascade,
+    productionYearFrom year,
+    productionYearTo year,
+    unique (generationName, modelID) -- zeby nie bylo dwoch tych samych generacji w obrebie jednego modelu
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table generationPhotos (
+    photoID int auto_increment unique not null PRIMARY KEY,
+    generationID int not null,
+    FOREIGN KEY (generationID) references generations(generationID),
+    generationPhotoPath varchar(255),
+    isMain boolean
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table fuels (
+    fuelID int auto_increment unique not null PRIMARY KEY,
+    fuelName varchar(45) unique not null
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table engineTypes (
+    engineTypeID int auto_increment unique not null PRIMARY KEY,
+    pistonCount int,
+    pistonLayout varchar(45),
+    engineConfiguration varchar(45) unique, -- V8, V6, W12
+    unique (pistonCount, pistonLayout)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table engines (
+    engineID int auto_increment unique not null PRIMARY KEY,
+    engineName varchar(45),
+    capacity int,
+    power int,
+    torque int,
+    fuelID int,
+    FOREIGN KEY (fuelID) references fuels(fuelID),
+    engineTypeID int,
+    FOREIGN KEY (engineTypeID) references engineTypes(engineTypeID),
+    mileageCity decimal(5, 2),
+    mileageRoute decimal(5, 2),
+    mileageAverage decimal(5, 2),
+    engineCode varchar(45) -- Oznaczenie producenta
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table generations_engines (
+    generationID int not null,
+    FOREIGN KEY (generationID) references generations(generationID),
+    engineID int not null,
+    FOREIGN KEY (engineID) references engines(engineID),
+    unique (engineID, generationID) -- blokuje przed wpisaniem tego samego silnika do generacji 2 razy
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table brandLogos (
+    logoID int auto_increment unique not null PRIMARY KEY,
+    brandID int not null,
+    FOREIGN KEY (brandID) references brands(brandID),
+    brandLogoPath varchar(255)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table bodyTypes (    -- nadwozia
+    bodyTypeID int auto_increment unique not null PRIMARY KEY,
+    bodyTypeName varchar(45) unique not null
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table purposes ( -- przeznaczenia
+    purposeID int auto_increment unique not null PRIMARY KEY,
+    purposeName varchar(45) unique not null -- sportowe, rodzinne
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table gearboxTypes ( -- rodzaje skrzyn biegow
+    gearboxTypeID int auto_increment unique not null PRIMARY KEY,
+    gearboxTypeName varchar(45) unique not null
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table gearboxNames ( -- nazwy skrzyni biegow
+    gearboxNameID int auto_increment unique not null PRIMARY KEY,
+    gearboxTypeID int not null,
+    FOREIGN KEY (gearboxTypeID) references gearboxTypes(gearboxTypeID),
+    gearboxName varchar(100) unique,
+    gearCount int not null
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table drivetrains (  -- napęd
+    drivetrainID int auto_increment unique not null PRIMARY KEY,
+    drivetrainName varchar(45) unique not null
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table trims (    -- wersje wyposazenia
+    trimID int auto_increment unique not null PRIMARY KEY,
+    trimName varchar(45) not null
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+create table cars (
+    carID int auto_increment unique not null PRIMARY KEY,
+    generationID int not null,
+    FOREIGN KEY (generationID) references generations(generationID),
+    engineID int not null,
+    FOREIGN KEY (engineID) references engines(engineID),
+    bodyTypeID int not null,
+    FOREIGN KEY (bodyTypeID) references bodyTypes(bodyTypeID),
+    purposeID int,
+    FOREIGN KEY (purposeID) references purposes(purposeID),
+    gearboxNameID int not null,
+    FOREIGN KEY (gearboxNameID) references gearboxNames(gearboxNameID),
+    drivetrainID int not null,
+    FOREIGN KEY (drivetrainID) references drivetrains(drivetrainID),
+    trimID int,
+    FOREIGN KEY (trimID) references trims(trimID),
+    zeroToSixty decimal(4, 1),
+    vMax int,
+    UNIQUE (generationID, engineID, bodyTypeID, purposeID, gearboxNameID, drivetrainID, trimID)  -- unikalna konfiguracja
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
